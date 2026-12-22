@@ -8,6 +8,7 @@
 <style>
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
          font-family: system-ui, sans-serif; background: #fdf6e9; color: #3a2e1f; }
+  form[hidden] { display: none; }
   form { display: flex; flex-direction: column; align-items: center; gap: 0.8em; font-size: 1.4em; }
   input, button { font-size: 1em; padding: 0.5em 0.8em; border-radius: 0.5em; border: 2px solid #2f6f5e; }
   button { background: #2f6f5e; color: #fff; }
@@ -23,7 +24,7 @@
 </form>
 <script>
 (function () {
-  var V = {"tuz":"Qq+mcC+yoMe44D3uNrk0Jg==","iv":"bJ46wwWMY/lB4F1d","veri":"PoJKESVzWj9DHZ8L7yqH5zBGSvkP3kO/IUK5Ugh8lx0h8h/bOCRYbFhZ285k7JuAFYamX6puMvV6P7koBdubS+Tpi57aCJK597hZvUDE/XocZOq2B9VeJpe4P3S8HVe4esgVBquTp2fGePYCWQ9NG+T1RSDW263gv/Ht16rXPSeoIzEKkzsf9sIfgIfzwMWnw2hdkXOJ1l9pWuEY2mhoPF3A65C5LDFCUas/IDlYfWe3f2OxfHKxOJ41knAuyRTVRihU+UGpHCDYFDIwPbIYvQauT6tBs1CmwxtFQS4kJnl1TPM6lf0c4g5eiNiNtJ5cdYE5u7nyPeDMCn1WPI6rGNqEHmg0GKldpba7Ul3ERd6L76ARjLUhEfbaBFUL9AaXjKWR+334WeRM0Qt1TWdb5f3Yj9UTSKM4aYvE12K1V8LlxzViGOceSZ5EmD0wQ3rgocEw/pbA6L+j0w0lWuh/4cYk50WIv9qWGqi6TUYB15dXxwV9UCgTzi/ksrfIUMoxaHtaz68s5L4kRzX/XBHXr5JjrHNlXMqEB/ke2l5AnsIauM41OLhrvLAaHoyipAac8DInTz6i3YUTeU26rBGeJ2KBaM+jEbtkFK5x/xB6DErJhYamW9o6tRIO/eGljKgrHLw5Mzc0Ogmg8EZWK3fDOetUtu+1I1IbOpjq6bsKXC00hgg4K/mx5h7MOEqBTcQUqUoE1LQz120Ei08ZiuGcyCdhWoN6zJfNJPCsySnCjCQB1vb4TmJmflijhR/4BPv7WXCXD4x82JGkz5T7W/htwSOQll0QO84qHM1LlvIglrsBJnAiToHH6i3R8fMDvFUEFpWh4UNp1El9hxtD4dh+l/d6/yTpD5W8O+d0XeFf7sCFlBN5BBpY5gy5pi4vHVd8ned8hpgSqVe9EZpiyhkHKcmwP3tErfPyo81Q8WfpNpaEyrYyRKkFHY66jBBvj9Ph9LoHqjb/kLNPFmkrVYkA3TqU7fWWzBE64NJvhIgUL/JQkTC2EqIZ/rcbpxt5jwRCnGtYvPvyzry2y+XYZnuAwXZRH3ToMsIhyINQ3Mcnso1D1RbCTBDrtAsUiVy5/a95twAiUt8VcEdCRlPUJbBawg1JBrlMMepy3sekLGdGe0lpchz69JYtTDN0/D9aFZd9/lhTO2+Vn93+AaoPhsUgC3Z/mch40wC3B6tHyri6Mt/A7sXOvrYvdEluFz3ktA66pz3V+1H+qWwZBBAxlMtOAc5c+ay+24fMJKyETJnhIMVaLWR0A0fyaCxyW70dLjQSNp1PzCX+V4srvtpJZGzcE7uubyZFM6N3KYedCpuPLhd3p9fwsdTdvsb7Rkw/VL6PTFblPb3oLOQkxB4eiX5HG3I2J8vclT0rQDQTxeVjXLPTtrxt65FzpoaD14yMVzNYK31MssnJf9u972nHE1GkIjH0RRnBNrpfotJzvyJn98Wwjgi/dw==","tur":300000}, ANAHTAR = "site-anahtar-v1";
+  var V = {"tuz":"Qq+mcC+yoMe44D3uNrk0Jg==","iv":"fJ+6y0kZCupgRj29","veri":"Wotrnfsk3K2laTzQlCynw2mAW14xLUXAtJ0ILUGU7so/W8rRmNrt0xFdi7M2oM+ez+TW2Tt0HkA615DKT2NwXEn4Ub3E1NPjzv1xGFD9D9rQQUZfwxyp8JQ4+00K63Udw8LGaWXyT6uDxQUP8qRWiIpN/R/Jj4zLv9vaoGJlTrZ/cj9OStFxhRPMRaZj/KmqrnCf02+lVIQ8swvISVB0NJZESsV5gb1NHOyVrGYhSGgMK751Jgk2TbVTwzvHrcs8AaIJTktNsYv8QszKTKpYFnzMtV5+faarpY7LF4+FVzyAfXxOrhDnpIgRhAJw6jfInsz8zlhcbRY+c7t9HKF6MOUhpC74RmD4JSYpis1gHrVT0Fk/Wzpowhe4+TcF6z2nQDOgmWP0k7IANuhp84zhE/Sc5NDy+1vdVI2r/oGCHtd7oeiJDI2Eu4DBHHalcnKv+pboPHdfuZ1m+xgdEiZp9r5aTpvbYXrTDSBAE/oB8sYutBeIq2VyCT4QbW/SPrWjXd4Hifw2MtrtzXdhfEJuu9/8WpnoCYAGCCjaiXX1djfIjRS92I3tkJ/TE+lIk3CP4rIdhxIhqmKYjb9ebSHRdlqdMhYGASVcSWsK53ij2oOmfZzF78P0T3LV/o4FdTeaXd6GRh5MlNRr6gWrveknep4973DzRINrxaDIGFQxyNolfUAjY51w5yi77+kDWeTv0l/XFN4B/+7a6hoboqyT1MZypFuRM3n4UOhXT5i5bhCA/yLXw1bII57ReIqdyeEG/40pFOlFX060JyWdd2lBtcfLgvnPi9kRDobTDbd5uz0uuUiKSni+KiTftx9Wgi268zoBZ93UenaoD8DZ0az8O/V14qX/tmAeOPHecB8f9codbzJoLweBWL3G3c2gIFx+NQ6S1X7Aui1ds0odY42DYiE3BWDEC6QlI8FaUmSVZPk0ttslttHJIlPZOagYNDXvIlOECHNK+tK3uDtwxO6QdMOzZdgTYcph5JpTBQOO0lDESOF+DY7lL2UlB/3QHi2xZqBSyYcVxBvWWqqz3QzRhyY3K4tAjNt32ccRPTNmpOthgZsSiFiR/A4+SHOGdfK0E55qVtgiYuKDTb5VMmq48zOU2rvcmAYoEDeWEH+cJx0wyRx3Sm7Xgxi3Yq6501/b1YSkrOgIo5wIN9GE71aDnSCNo87fIOwBEdGYpFVR2YBZZyXFb5k5FxbA8xWZz+T+S61LrRcr9w4+B/S6xvd08sPC76rtOl/HcnJzKtV4kg2lTqEND/EHEmLTcCv0zqjRzpj7thwmUx5ykT1dPFojAdbM6zTdmyKteRo0sLSvmVxxmExlrQ8xZ50bw56mBgDli5CpzDux1CEz04VpSs/nwoH4sQxavu75JfsUgmdPHev570+AI+eSLj3j8b1LffC9E0AlAjyxiCQTdYmtSspCikGmX3nLQOSzpbws1VEG8RybjH2yGQ==","tur":300000}, ANAHTAR = "site-anahtar-v1";
   var f = document.getElementById("f"), h = document.getElementById("h");
   function bayt(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function coz(ham) {
@@ -31,7 +32,12 @@
       return crypto.subtle.decrypt({ name: "AES-GCM", iv: bayt(V.iv) }, k, bayt(V.veri));
     }).then(function (d) { return new TextDecoder().decode(d); });
   }
-  function yaz(html) { document.open(); document.write(html); document.close(); }
+  // Sayfa tamamen yüklenmeden ve ayrı bir görevde değilken yazılırsa tarayıcı eski sayfayı silmez, oyunu içine ekler
+  // (tablette görüldü 23 Ara 2026: şifre çözme anında bitince). Bu yüzden yükleme bitince, yeni bir görevde yazılır.
+  function yaz(html) {
+    function git() { setTimeout(function () { document.open(); document.write(html); document.close(); }, 0); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", git); else git();
+  }
   function sor(mesaj) { f.hidden = false; h.textContent = mesaj; document.getElementById("s").focus(); }
   if (!window.crypto || !crypto.subtle || !window.TextDecoder) { sor("Bu tarayıcı açamıyor. Chrome'u güncelleyin."); return; }
   var kayitli = null;
